@@ -1,5 +1,5 @@
 import React, { useState, useEffect } from 'react';
-import logoSistema from './assets/logo.png';
+import logoSistema from './assets/proengine-logo.png';
 import {
   LayoutDashboard, Package, ClipboardCheck, ShieldAlert,
   Search, Filter, Plus, Moon, User, ChevronDown, Menu, Box,
@@ -62,9 +62,9 @@ const LoginScreen = ({ onLogin }) => {
 
   return (
     <div className="flex min-h-screen bg-white">
-      <div className="hidden lg:flex w-1/2 bg-[#1c55b3] flex-col justify-center px-16 text-white">
+      <div className="hidden lg:flex w-1/2 bg-[#1c55b3] flex-col justify-center px-8 xl:px-16 text-white">
         <div className="mb-6 flex items-center space-x-2">
-          <img src={logoSistema} alt="Logo do Sistema" className="h-100 w-auto object-contain" />
+          <img src={logoSistema} alt="Logo do Sistema" className="h-56 xl:h-72 max-w-full w-auto object-contain" />
         </div>
         <h1 className="text-4xl font-bold mb-4 leading-tight">Monitoramento de<br />Motores Industriais</h1>
         <p className="text-blue-200 text-lg max-w-md">
@@ -72,8 +72,9 @@ const LoginScreen = ({ onLogin }) => {
         </p>
       </div>
 
-      <div className="w-full lg:w-1/2 flex items-center justify-center p-8 bg-gray-50">
-        <div className="w-full max-w-md bg-white rounded-2xl shadow-xl p-8 border border-gray-100 relative">
+      <div className="w-full lg:w-1/2 flex items-center justify-center p-4 sm:p-8 bg-gray-50">
+        <div className="w-full max-w-md bg-white rounded-2xl shadow-xl p-5 sm:p-8 border border-gray-100 relative">
+          <img src={logoSistema} alt="Logo ProEngine Q&A" className="lg:hidden mx-auto mb-6 h-auto w-40 object-contain" />
           <div className="mb-8 mt-4">
             <h2 className="text-2xl font-bold text-gray-900 mb-1">Entrar na plataforma</h2>
             <p className="text-gray-500 text-sm">Digite seu nome de usuário registrado no banco.</p>
@@ -248,7 +249,7 @@ const DashboardScreen = () => {
       {/* Grid 2x2 de Gráficos Analíticos */}
       <div className="grid grid-cols-1 lg:grid-cols-2 gap-6">
         {/* Gráfico 1: Evolução da Conformidade */}
-        <div className="bg-white p-5 rounded-xl shadow-sm border border-gray-100">
+        <div className="min-w-0 bg-white p-5 rounded-xl shadow-sm border border-gray-100">
           <h3 className="text-sm font-semibold text-gray-800 mb-1">
             Evolução da Conformidade (%)
           </h3>
@@ -288,7 +289,7 @@ const DashboardScreen = () => {
         </div>
 
         {/* Gráfico 2: Histograma de Faixas */}
-        <div className="bg-white p-5 rounded-xl shadow-sm border border-gray-100">
+        <div className="min-w-0 bg-white p-5 rounded-xl shadow-sm border border-gray-100">
           <h3 className="text-sm font-semibold text-gray-800 mb-1">
             Medições por Faixa de Conformidade
           </h3>
@@ -316,7 +317,7 @@ const DashboardScreen = () => {
         </div>
 
         {/* Gráfico 3: Proporção por Status (Rosca) */}
-        <div className="bg-white p-5 rounded-xl shadow-sm border border-gray-100">
+        <div className="min-w-0 bg-white p-5 rounded-xl shadow-sm border border-gray-100">
           <h3 className="text-sm font-semibold text-gray-800 mb-1">
             Proporção por Status de Qualidade
           </h3>
@@ -348,7 +349,7 @@ const DashboardScreen = () => {
         </div>
 
         {/* Gráfico 4: Frota por Estado do Motor */}
-        <div className="bg-white p-5 rounded-xl shadow-sm border border-gray-100">
+        <div className="min-w-0 bg-white p-5 rounded-xl shadow-sm border border-gray-100">
           <h3 className="text-sm font-semibold text-gray-800 mb-1">
             Frota por Estado do Motor
           </h3>
@@ -375,7 +376,7 @@ const DashboardScreen = () => {
           <h3 className="text-sm font-semibold text-gray-800">Últimas Medições (Inspeções)</h3>
         </div>
         <div className="overflow-x-auto">
-          <table className="w-full text-left text-sm text-gray-600">
+          <table className="min-w-[640px] w-full text-left text-sm text-gray-600">
             <thead className="text-xs text-gray-400 uppercase bg-gray-50/50">
               <tr>
                 <th className="px-5 py-3 font-semibold">ID Reg</th>
@@ -460,7 +461,7 @@ const MotoresScreen = () => {
           <select
             value={filtroEstado}
             onChange={(e) => setFiltroEstado(e.target.value)}
-            className="px-3 py-2 text-sm bg-white border border-gray-200 rounded-lg text-gray-700 focus:outline-none focus:ring-2 focus:ring-blue-500"
+            className="w-full sm:w-auto px-3 py-2 text-sm bg-white border border-gray-200 rounded-lg text-gray-700 focus:outline-none focus:ring-2 focus:ring-blue-500"
           >
             <option value="">Todos os Estados</option>
             {estadosDisponiveis.map((estado) => (
@@ -474,7 +475,7 @@ const MotoresScreen = () => {
           <select
             value={filtroArquivo}
             onChange={(e) => setFiltroArquivo(e.target.value)}
-            className="px-3 py-2 text-sm bg-white border border-gray-200 rounded-lg text-gray-700 focus:outline-none focus:ring-2 focus:ring-blue-500"
+            className="w-full sm:w-auto px-3 py-2 text-sm bg-white border border-gray-200 rounded-lg text-gray-700 focus:outline-none focus:ring-2 focus:ring-blue-500"
           >
             <option value="">Todos os Arquivos</option>
             {arquivosDisponiveis.map((arquivo) => (
@@ -500,7 +501,7 @@ const MotoresScreen = () => {
 
         {/* Tabela */}
         <div className="overflow-x-auto">
-          <table className="w-full text-left text-sm text-gray-600">
+          <table className="min-w-[640px] w-full text-left text-sm text-gray-600">
             <thead className="text-xs text-gray-500 uppercase bg-gray-50/80 border-b border-gray-100">
               <tr>
                 <th className="px-5 py-3.5 font-semibold">ID Motor</th>
@@ -568,7 +569,7 @@ const NovoMotorScreen = ({ onSucesso }) => {
   };
 
   return (
-    <div className="max-w-2xl bg-white rounded-xl shadow-sm border border-gray-100 p-6">
+    <div className="w-full max-w-2xl bg-white rounded-xl shadow-sm border border-gray-100 p-4 sm:p-6">
       <h2 className="text-base font-semibold text-gray-800 mb-1">Dados do Novo Motor</h2>
       <p className="text-xs text-gray-500 mb-6">
         O ID e a data de criação serão gerados automaticamente pelo banco.
@@ -613,18 +614,18 @@ const NovoMotorScreen = ({ onSucesso }) => {
           />
         </div>
 
-        <div className="flex items-center justify-end gap-3 pt-2">
+        <div className="flex flex-col-reverse sm:flex-row items-stretch sm:items-center justify-end gap-3 pt-2">
           <button
             type="button"
             onClick={onSucesso}
-            className="px-4 py-2 text-sm font-medium text-gray-600 hover:bg-gray-100 rounded-lg transition-colors"
+            className="w-full sm:w-auto px-4 py-2 text-sm font-medium text-gray-600 hover:bg-gray-100 rounded-lg transition-colors"
           >
             Cancelar
           </button>
           <button
             type="submit"
             disabled={salvando}
-            className="px-5 py-2 text-sm font-medium text-white bg-blue-600 hover:bg-blue-700 rounded-lg transition-colors disabled:opacity-50"
+            className="w-full sm:w-auto px-5 py-2 text-sm font-medium text-white bg-blue-600 hover:bg-blue-700 rounded-lg transition-colors disabled:opacity-50"
           >
             {salvando ? 'Salvando...' : 'Cadastrar Motor'}
           </button>
@@ -648,7 +649,7 @@ const AdministracaoScreen = () => {
           <h3 className="text-sm font-bold text-gray-800">Usuários Cadastrados no Banco</h3>
         </div>
         <div className="overflow-x-auto">
-          <table className="w-full text-left text-sm text-gray-600">
+          <table className="min-w-[480px] w-full text-left text-sm text-gray-600">
             <thead className="text-[10px] tracking-wider text-gray-500 uppercase bg-white border-b border-gray-100">
               <tr>
                 <th className="px-5 py-3 font-semibold">ID</th>
@@ -677,6 +678,7 @@ const AdministracaoScreen = () => {
 export default function App() {
   const [usuarioLogado, setUsuarioLogado] = useState(null);
   const [activeTab, setActiveTab] = useState('dashboard');
+  const [mobileNavOpen, setMobileNavOpen] = useState(false);
 
   if (!usuarioLogado) {
     return <LoginScreen onLogin={setUsuarioLogado} />;
@@ -712,8 +714,16 @@ export default function App() {
   const pageInfo = getPageInfo();
 
   return (
-    <div className="flex h-screen bg-[#f3f4f6] font-sans text-gray-900">
-      <div className="w-64 bg-[#0a1e3f] text-white flex flex-col shadow-xl z-10">
+    <div className="flex min-h-screen lg:h-screen bg-[#f3f4f6] font-sans text-gray-900">
+      {mobileNavOpen && (
+        <button
+          type="button"
+          className="fixed inset-0 z-20 bg-black/50 lg:hidden"
+          aria-label="Fechar menu"
+          onClick={() => setMobileNavOpen(false)}
+        />
+      )}
+      <aside className={`fixed inset-y-0 left-0 z-30 flex w-64 shrink-0 flex-col bg-[#0a1e3f] text-white shadow-xl transition-transform duration-200 lg:static lg:translate-x-0 ${mobileNavOpen ? 'translate-x-0' : '-translate-x-full'}`}>
         <div className="h-16 flex items-center px-6 border-b border-white/10">
           <span className="text-xl font-bold tracking-tight">ProEngine <span className="text-orange-500">Q&A</span></span>
         </div>
@@ -725,8 +735,11 @@ export default function App() {
             return (
               <button
                 key={tab.id}
-                onClick={() => setActiveTab(tab.id)}
-                className={`w-full flex items-center px-3 py-2.5 rounded-lg transition-colors text-sm font-medium ${isActive ? 'bg-white/10 text-white' : 'text-gray-400 hover:bg-white/5 hover:text-white'
+                onClick={() => {
+                  setActiveTab(tab.id);
+                  setMobileNavOpen(false);
+                }}
+                className={`w-full flex items-center gap-3 px-3 py-2.5 rounded-lg transition-colors text-sm font-medium ${isActive ? 'bg-white/10 text-white' : 'text-gray-400 hover:bg-white/5 hover:text-white'
                   }`}
               >
                 <Icon className={`${isActive ? 'text-orange-500' : 'text-gray-400'}`} size={18} />
@@ -735,28 +748,44 @@ export default function App() {
             );
           })}
         </nav>
-      </div>
+      </aside>
 
       <div className="flex-1 flex flex-col min-w-0 overflow-hidden">
-        <header className="h-16 bg-white border-b border-gray-200 flex items-center justify-between px-6 z-10 shadow-sm">
-          <div>
-            <h1 className="text-lg font-bold text-gray-800 leading-tight">{pageInfo.title}</h1>
-            <p className="text-xs text-gray-500">{pageInfo.subtitle}</p>
+        <header className="min-h-16 bg-white border-b border-gray-200 flex items-center justify-between gap-3 px-3 sm:px-6 py-2 z-10 shadow-sm">
+          <div className="flex min-w-0 items-center gap-3">
+            <button
+              type="button"
+              className="shrink-0 rounded-md p-2 text-gray-600 hover:bg-gray-100 lg:hidden"
+              aria-label="Abrir menu"
+              aria-expanded={mobileNavOpen}
+              onClick={() => setMobileNavOpen(true)}
+            >
+              <Menu size={20} />
+            </button>
+            <div className="min-w-0">
+              <h1 className="truncate text-base sm:text-lg font-bold text-gray-800 leading-tight">{pageInfo.title}</h1>
+              <p className="hidden sm:block text-xs text-gray-500">{pageInfo.subtitle}</p>
+            </div>
           </div>
 
-          <div className="flex items-center space-x-4">
-            <button onClick={() => setUsuarioLogado(null)} className="flex items-center space-x-2 hover:bg-gray-50 p-1.5 rounded-md transition-colors cursor-pointer" title="Sair">
+          <div className="flex shrink-0 items-center">
+            <button
+              onClick={() => setUsuarioLogado(null)}
+              className="flex items-center gap-2 hover:bg-gray-50 p-1.5 rounded-md transition-colors cursor-pointer"
+              title="Sair"
+              aria-label={`Sair, ${usuarioLogado.nomeUsuario || usuarioLogado.nome_usuario}`}
+            >
               <div className="w-7 h-7 rounded-full bg-blue-100 flex items-center justify-center text-blue-700 font-bold text-xs">
                 {usuarioLogado.nomeUsuario ? usuarioLogado.nomeUsuario.charAt(0).toUpperCase() : 'U'}
               </div>
-              <span className="text-sm font-medium text-gray-700">{usuarioLogado.nomeUsuario || usuarioLogado.nome_usuario}</span>
-              <LogOut className="text-gray-400 ml-2" size={14} />
+              <span className="hidden sm:inline max-w-40 truncate text-sm font-medium text-gray-700">{usuarioLogado.nomeUsuario || usuarioLogado.nome_usuario}</span>
+              <LogOut className="text-gray-400" size={16} />
             </button>
           </div>
         </header>
 
-        <main className="flex-1 overflow-y-auto p-6">
-          <div className="max-w-7xl mx-auto">
+        <main className="min-h-0 flex-1 overflow-y-auto p-3 sm:p-6">
+          <div className="mx-auto max-w-7xl min-w-0">
             {renderContent()}
           </div>
         </main>
